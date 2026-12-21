@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Hour Cabin — Escape from General's Ridge</title>
+<meta name="description" content="A one-room escape game: a ski cabin at blue hour, three locks, and a clue hidden in plain sight on the trail map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Blue Hour Cabin escape room">
+  <!-- ======================= THE ROOM (one frame) ======================= -->
+  <svg id="room" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img"
+       aria-label="A wooden ski cabin at dusk: trail map, ski locker with keypad, a window onto blue snow mountains, a stone fireplace with a brass dial, and a locked wooden door.">
+    <defs>
+      <linearGradient id="wallWood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a3423"/><stop offset=".55" stop-color="#3b281a"/>
+        <stop offset="1" stop-color="#2b1c11"/>
+      </linearGradient>
+      <linearGradient id="floorWood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a3d24"/><stop offset="1" stop-color="#33200f"/>
+      </linearGradient>
+      <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b1e4b"/><stop offset=".38" stop-color="#173a7d"/>
+        <stop offset=".66" stop-color="#2e6db4"/><stop offset=".86" stop-color="#7fb2d9"/>
+        <stop offset="1" stop-color="#f2b879"/>
+      </linearGradient>
+      <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#274b8f"/><stop offset=".5" stop-color="#7fb2d9"/>
+        <stop offset=".82" stop-color="#ffd9a0"/><stop offset="1" stop-color="#fff3d6"/>
+      </linearGradient>
+      <linearGradient id="snowFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#8fb6dd"/>
+      </linearGradient>
+      <linearGradient id="snowMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a9c8e8"/><stop offset="1" stop-color="#5d84b4"/>
+      </linearGradient>
+      <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3e2b8"/><stop offset="1" stop-color="#dfc48d"/>
+      </linearGradient>
+      <linearGradient id="cabinetWood" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6b4526"/><stop offset=".5" stop-color="#7d5430"/>
+        <stop offset="1" stop-color="#5d3a20"/>
+      </linearGradient>
+      <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#54371f"/><stop offset=".5" stop-color="#6a482a"/>
+        <stop offset="1" stop-color="#4a2f18"/>
+      </linearGradient>
+      <radialGradient id="fireGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffb347" stop-opacity=".85"/>
+        <stop offset=".45" stop-color="#ff7b2f" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#ff7b2f" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="vignette" cx=".5" cy=".42" r=".85">
+        <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#050a1c" stop-opacity=".55"/>
+      </radialGradient>
+      <linearGradient id="iceBlock" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cfeeff" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#6fb7e8" stop-opacity=".75"/>
+      </linearGradient>
+      <clipPath id="windowClip"><rect x="452" y="104" width="300" height="318" rx="10"/></clipPath>
+      <clipPath id="doorClip"><rect x="1086" y="128" width="146" height="482" rx="8"/></clipPath>
+      <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+    </defs>
+
+    <!-- walls & floor -->
+    <rect x="0" y="0" width="1280" height="612" fill="url(#wallWood)"/>
+    <g stroke="#241608" stroke-width="3" opacity=".55">
+      <path d="M80 0V612M160 0V612M240 0V612M320 0V612M400 0V612M480 0V612M560 0V612M640 0V612M720 0V612M800 0V612M880 0V612M960 0V612M1040 0V612M1120 0V612M1200 0V612"/>
+    </g>
+    <g stroke="#6b4a2c" stroke-width="1.4" opacity=".35">
+      <path d="M40 0V612M120 0V612M200 0V612M280 0V612M360 0V612M440 0V612M520 0V612M600 0V612M680 0V612M760 0V612M840 0V612M920 0V612M1000 0V612M1080 0V612M1160 0V612M1240 0V612"/>
+    </g>
+    <rect x="0" y="612" width="1280" height="108" fill="url(#floorWood)"/>
+    <g stroke="#241608" stroke-width="3" opacity=".6">
+      <path d="M0 640H1280M0 672H1280M0 704H1280"/>
+      <path d="M180 612L120 720M420 612L400 720M660 612L680 720M900 612L960 720M1120 612L1220 720"/>
+    </g>
+    <!-- rug -->
+    <g id="rug">
+      <ellipse cx="612" cy="668" rx="300" ry="42" fill="#7a2e2e"/>
+      <ellipse cx="612" cy="668" rx="268" ry="34" fill="none" stroke="#d9a05b" stroke-width="4"/>
+      <ellipse cx="612" cy="668" rx="220" ry="25" fill="none" stroke="#4a1f2b" stroke-width="7"/>
+      <path d="M452 668l34-13 34 13-34 13zM572 668l34-13 34 13-34 13zM692 668l34-13 34 13-34 13z" fill="#d9a05b" opacity=".8"/>
+    </g>
+
+    <!-- string lights -->
+    <path d="M-10 58 Q 320 118 640 62 T 1290 58" fill="none" stroke="#1c1208" stroke-width="3"/>
+    <g id="stringLights"></g>
+
+    <!-- ============ TRAIL MAP (the clue, in plain sight) ============ -->
+    <g id="mapArt">
+      <rect x="58" y="92" width="286" height="216" rx="8" fill="#2b1c11"/>
+      <rect x="66" y="100" width="270" height="200" rx="5" fill="url(#parchment)"/>
+      <g fill="none" stroke="#b08d57" stroke-width="2" opacity=".75">
+        <path d="M86 268 Q150 190 196 214 T322 150"/>
+        <path d="M86 284 Q160 214 210 232 T322 176"/>
+        <path d="M86 250 Q140 168 188 196 T322 124"/>
+        <path d="M250 116 q40 26 30 62 q-8 30 34 44"/>
+      </g>
+      <path d="M92 272 Q150 226 186 232 T258 168" fill="none" stroke="#b3372f" stroke-width="4"
+            stroke-dasharray="9 7" stroke-linecap="round"/>
+      <circle cx="92" cy="272" r="7" fill="#2e6db4" stroke="#fff7e0" stroke-width="3"/>
+      <path d="M232 176 L262 118 L292 176 Z" fill="#8fb6dd" stroke="#4a6b94" stroke-width="3"/>
+      <path d="M248 146 L262 118 L276 146 L267 138 L262 147 L256 138 Z" fill="#ffffff"/>
+      <path d="M262 118 v-16 l14 5 l-14 5" fill="#b3372f" stroke="#b3372f" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="84" y="132" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#4a2f18" letter-spacing="1">GENERAL'S RIDGE</text>
+      <text x="84" y="156" font-family="Georgia,serif" font-size="14" fill="#7a5a34">north face trail · est. 1962</text>
+      <rect x="80" y="238" width="150" height="48" rx="6" fill="#fff7e0" stroke="#b3372f" stroke-width="3"/>
+      <text x="92" y="258" font-family="Georgia,serif" font-size="13" fill="#7a5a34">SUMMIT ELEV.</text>
+      <text x="92" y="282" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#b3372f">2480 m</text>
+      <g transform="translate(308 262)" stroke="#7a5a34" fill="#7a5a34">
+        <circle r="17" fill="none" stroke-width="2"/>
+        <path d="M0 -15 L5 4 L0 0 L-5 4 Z"/>
+        <text y="-21" text-anchor="middle" font-family="Georgia,serif" font-size="13" stroke="none">N</text>
+      </g>
+    </g>
+
+    <!-- ============ WINDOW: blue-hour snow mountains ============ -->
+    <g id="windowArt">
+      <rect x="438" y="90" width="328" height="346" rx="14" fill="#2b1c11"/>
+      <g clip-path="url(#windowClip)">
+        <rect x="452" y="104" width="300" height="318" fill="url(#skyBlue)"/>
+        <g id="stars" fill="#ffffff"></g>
+        <circle cx="688" cy="152" r="24" fill="#f6ecd2"/>
+        <circle cx="678" cy="144" r="21" fill="#173a7d" opacity=".28"/>
+        <path d="M452 330 L540 196 L596 262 L648 178 L752 330 L752 422 L452 422 Z" fill="url(#snowFar)"/>
+        <path d="M540 196 L566 232 L548 224 L536 238 L522 222 Z" fill="#ffffff"/>
+        <path d="M648 178 L676 216 L656 206 L644 222 L630 204 Z" fill="#ffffff"/>
+        <path d="M452 422 L452 348 L560 272 L640 338 L700 292 L752 352 L752 422 Z" fill="url(#snowMid)"/>
+        <g fill="#12294d">
+          <path d="M470 422 l16-58 16 58zM492 422 l13-44 13 44zM700 422 l16-62 16 62zM724 422 l12-42 12 42zM640 422 l12-40 12 40z"/>
+        </g>
+        <path d="M452 422 Q560 388 660 404 T752 398 L752 422 Z" fill="#eaf4ff"/>
+        <g id="snowLayer" fill="#ffffff"></g>
+        <path d="M470 120 q60 130 26 292 M724 116 q-44 140 -14 296" stroke="#ffffff" stroke-width="10" opacity=".10" fill="none"/>
+      </g>
+      <rect x="452" y="104" width="300" height="318" rx="10" fill="none" stroke="#54371f" stroke-width="8"/>
+      <path d="M602 104V422M452 263H752" stroke="#54371f" stroke-width="9"/>
+      <rect x="428" y="430" width="348" height="18" rx="6" fill="#54371f"/>
+      <g id="sillCandles">
+        <rect x="486" y="402" width="14" height="30" rx="3" fill="#f3e2b8"/>
+        <rect x="700" y="398" width="14" height="34" rx="3" fill="#e8d3a8"/>
+        <ellipse class="candleFlame" cx="493" cy="394" rx="5" ry="9" fill="#ffcf6e"/>
+        <ellipse class="candleFlame" cx="707" cy="390" rx="5" ry="9" fill="#ffcf6e"/>
+      </g>
+    </g>
+
+    <!-- clock + shelf of books, left of window -->
+    <g id="clockArt">
+      <circle cx="396" cy="150" r="34" fill="#f3e2b8" stroke="#54371f" stroke-width="7"/>
+      <path d="M396 150 L396 128 M396 150 L412 160" stroke="#33200f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="396" cy="150" r="4" fill="#b3372f"/>
+    </g>
+
+    <!-- ============ SKI LOCKER (lock 1: keypad) ============ -->
+    <g id="lockerArt">
+      <rect x="58" y="326" width="286" height="288" rx="10" fill="#241608"/>
+      <rect x="66" y="334" width="270" height="272" rx="8" fill="#17100a"/>
+      <!-- interior, revealed when open -->
+      <g id="lockerInside">
+        <rect x="74" y="342" width="254" height="256" fill="#3a2a18"/>
+        <g id="insideSkis">
+          <rect x="96" y="356" width="17" height="214" rx="8" fill="#c0392b"/>
+          <rect x="122" y="356" width="17" height="214" rx="8" fill="#2471a3"/>
+          <rect x="148" y="356" width="17" height="214" rx="8" fill="#d9a05b"/>
+          <path d="M96 570 q8 18 17 0M122 570 q8 18 17 0M148 570 q8 18 17 0" fill="none" stroke="#111" stroke-width="3"/>
+        </g>
+        <g id="insideWood">
+          <g fill="#8a5a33" stroke="#54371f" stroke-width="3">
+            <rect x="196" y="520" width="112" height="26" rx="13"/>
+            <rect x="204" y="494" width="104" height="26" rx="13"/>
+            <rect x="214" y="468" width="92" height="26" rx="13"/>
+          </g>
+          <circle cx="308" cy="533" r="11" fill="#e8c898"/><circle cx="308" cy="507" r="11" fill="#e8c898"/>
+          <circle cx="306" cy="481" r="11" fill="#e8c898"/>
+          <path d="M196 533 h96M204 507 h88M214 481 h76" stroke="#6b4526" stroke-width="3"/>
+        </g>
+        <rect x="196" y="372" width="112" height="64" rx="6" fill="#54371f"/>
+        <text x="252" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#f3e2b8">FIREWOOD</text>
+        <text x="252" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#d9a05b">dry · ready</text>
+      </g>
+      <!-- doors -->
+      <g id="lockerDoorL" class="lockerDoor">
+        <rect x="66" y="334" width="134" height="272" rx="8" fill="url(#cabinetWood)" stroke="#241608" stroke-width="4"/>
+        <rect x="84" y="356" width="98" height="150" rx="8" fill="#10243f" opacity=".88"/>
+        <rect x="104" y="366" width="14" height="128" rx="7" fill="#c0392b" opacity=".85"/>
+        <rect x="128" y="366" width="14" height="128" rx="7" fill="#2471a3" opacity=".85"/>
+        <rect x="152" y="366" width="14" height="128" rx="7" fill="#d9a05b" opacity=".85"/>
+        <rect x="84" y="522" width="98" height="62" rx="6" fill="none" stroke="#3b281a" stroke-width="4"/>
+      </g>
+      <g id="lockerDoorR" class="lockerDoor">
+        <rect x="202" y="334" width="134" height="272" rx="8" fill="url(#cabinetWood)" stroke="#241608" stroke-width="4"/>
+        <rect x="220" y="356" width="98" height="104" rx="8" fill="#10243f" opacity=".88"/>
+        <rect x="246" y="364" width="14" height="88" rx="7" fill="#7d3c98" opacity=".85"/>
+        <rect x="272" y="364" width="14" height="88" rx="7" fill="#229954" opacity=".85"/>
+        <!-- keypad plate -->
+        <g id="keypadPlate">
+          <rect x="232" y="472" width="76" height="104" rx="10" fill="#1b2430" stroke="#d9a05b" stroke-width="3"/>
+          <rect x="242" y="482" width="56" height="20" rx="4" fill="#0d2b1e"/>
+          <text id="keypadMini" x="270" y="497" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" fill="#7dffa8">····</text>
+          <g fill="#39465a">
+            <circle cx="252" cy="518" r="7"/><circle cx="270" cy="518" r="7"/><circle cx="288" cy="518" r="7"/>
+            <circle cx="252" cy="538" r="7"/><circle cx="270" cy="538" r="7"/><circle cx="288" cy="538" r="7"/>
+            <circle cx="252" cy="558" r="7"/><circle cx="270" cy="558" r="7"/><circle cx="288" cy="558" r="7"/>
+          </g>
+          <circle id="keypadLed" cx="270" cy="466" r="5" fill="#e74c3c"/>
+        </g>
+      </g>
+      <rect x="118" y="306" width="166" height="30" rx="8" fill="#2b1c11" stroke="#d9a05b" stroke-width="2"/>
+      <text x="201" y="327" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="3" fill="#f3e2b8">SKI LOCKER</text>
+    </g>
+
+    <!-- bench with cocoa + backpack, centre -->
+    <g id="benchArt">
+      <rect x="452" y="540" width="300" height="20" rx="8" fill="#54371f"/>
+      <path d="M478 560 l-12 54M726 560 l12 54" stroke="#3b281a" stroke-width="14" stroke-linecap="round"/>
+      <g id="cocoaMug">
+        <rect x="540" y="506" width="42" height="36" rx="7" fill="#b3372f"/>
+        <path d="M582 514 q24 4 0 22" fill="none" stroke="#b3372f" stroke-width="7"/>
+        <ellipse cx="561" cy="508" rx="20" ry="5" fill="#5a3220"/>
+        <path class="steam" d="M550 496 q6-12 0-22M566 496 q6-12 0-22" fill="none" stroke="#ffffff" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+      </g>
+      <g id="backpack">
+        <path d="M648 542 v-52 q0-26 30-26 q30 0 30 26 v52z" fill="#1f5c4d"/>
+        <rect x="662" y="492" width="32" height="34" rx="7" fill="#d9a05b"/>
+        <path d="M648 500 q30 14 60 0" fill="none" stroke="#123a30" stroke-width="6"/>
+      </g>
+      <g id="catArt">
+        <ellipse cx="486" cy="596" rx="44" ry="19" fill="#2c3440"/>
+        <circle cx="448" cy="588" r="17" fill="#2c3440"/>
+        <path d="M436 576 l-4-13 12 7M456 574 l3-13 8 11" fill="#2c3440"/>
+        <path d="M524 592 q30 2 24-18" fill="none" stroke="#2c3440" stroke-width="9" stroke-linecap="round"/>
+        <path d="M440 590 q5 4 10 0" stroke="#f3e2b8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text class="zzz" x="428" y="552" font-family="Georgia,serif" font-size="20" fill="#a9c8e8">z</text>
+        <text class="zzz z2" x="414" y="536" font-family="Georgia,serif" font-size="15" fill="#a9c8e8">z</text>
+      </g>
+    </g>
+
+    <!-- ============ FIREPLACE (lock 2: brass dial) ============ -->
+    <g id="fireplaceArt">
+      <rect x="812" y="104" width="224" height="510" rx="12" fill="#4c4038"/>
+      <g fill="#5d4f44" stroke="#382e26" stroke-width="3">
+        <rect x="824" y="118" width="62" height="34" rx="8"/><rect x="894" y="118" width="66" height="34" rx="8"/><rect x="968" y="118" width="56" height="34" rx="8"/>
+        <rect x="824" y="160" width="88" height="34" rx="8"/><rect x="920" y="160" width="104" height="34" rx="8"/>
+        <rect x="824" y="202" width="56" height="34" rx="8"/><rect x="888" y="202" width="72" height="34" rx="8"/><rect x="968" y="202" width="56" height="34" rx="8"/>
+        <rect x="824" y="244" width="96" height="34" rx="8"/><rect x="928" y="244" width="96" height="34" rx="8"/>
+      </g>
+      <rect x="792" y="292" width="264" height="24" rx="8" fill="#54371f"/>
+      <!-- ice block with the brass key, on the mantel -->
+      <g id="iceKey">
+        <rect x="826" y="238" width="58" height="56" rx="10" fill="url(#iceBlock)" stroke="#dff4ff" stroke-width="3"/>
+        <g stroke="#8a6414" stroke-width="6" fill="none" stroke-linecap="round">
+          <circle cx="846" cy="258" r="9"/>
+          <path d="M852 264 L872 284M864 276 l8-2M870 282 l8-2"/>
+        </g>
+        <path d="M832 248 l16 12M872 244 l-12 16" stroke="#ffffff" stroke-width="3" opacity=".8"/>
+        <ellipse id="icePuddle" cx="855" cy="296" rx="30" ry="5" fill="#9fd4f2" opacity="0"/>
+      </g>
+      <!-- hearth note -->
+      <g id="hearthNote" transform="rotate(-4 930 258)">
+        <rect x="896" y="232" width="72" height="54" rx="4" fill="#fff7e0" stroke="#b08d57" stroke-width="2"/>
+        <text x="932" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#7a5a34">HEARTH</text>
+        <text x="932" y="277" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#b3372f">18°</text>
+      </g>
+      <!-- brass dial -->
+      <g id="dialArt">
+        <circle cx="992" cy="256" r="34" fill="#8a6414"/>
+        <circle cx="992" cy="256" r="29" fill="#d9a05b"/>
+        <circle cx="992" cy="256" r="22" fill="#f3e2b8"/>
+        <g id="dialTicks" stroke="#7a5a34" stroke-width="2.5"></g>
+        <g id="dialNeedle">
+          <path d="M992 256 L992 238" stroke="#b3372f" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle cx="992" cy="256" r="6" fill="#54371f"/>
+        <text id="dialMini" x="992" y="306" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#f3e2b8">6°</text>
+      </g>
+      <!-- firebox -->
+      <path d="M846 614 V452 q0-66 78-66 q78 0 78 66 V614 Z" fill="#140d08"/>
+      <path d="M846 614 V452 q0-66 78-66 q78 0 78 66 V614" fill="none" stroke="#382e26" stroke-width="10"/>
+      <ellipse id="hearthGlow" cx="924" cy="520" rx="190" ry="150" fill="url(#fireGlow)" opacity=".25"/>
+      <g id="fireLogs">
+        <g fill="#5d3a20" stroke="#33200f" stroke-width="3">
+          <rect x="862" y="566" width="124" height="24" rx="12" transform="rotate(-5 924 578)"/>
+          <rect x="868" y="542" width="112" height="23" rx="11" transform="rotate(6 924 553)"/>
+        </g>
+        <circle cx="866" cy="574" r="11" fill="#e8c898"/><circle cx="978" cy="548" r="10" fill="#e8c898"/>
+      </g>
+      <g id="flames">
+        <path class="flame f1" d="M924 566 q-44-52 -18-112 q10 30 24 40 q-4-44 22-78 q34 52 20 104 q-8 34 -48 46z" fill="#ff7b2f"/>
+        <path class="flame f2" d="M924 566 q-30-40 -8-84 q8 22 18 28 q0-32 18-54 q24 42 12 78 q-8 26 -40 32z" fill="#ffb347"/>
+        <path class="flame f3" d="M924 566 q-16-26 -2-54 q10 16 16 18 q4-18 14-28 q12 30 2 50 q-8 14 -30 14z" fill="#ffe08a"/>
+      </g>
+      <g id="embers" fill="#ffcf6e"></g>
+      <rect x="812" y="606" width="224" height="16" rx="6" fill="#382e26"/>
+    </g>
+
+    <!-- lanterns -->
+    <g id="lanternL">
+      <circle cx="392" cy="300" r="86" fill="url(#lampGlow)"/>
+      <path d="M392 196 v34" stroke="#1c1208" stroke-width="4"/>
+      <rect x="374" y="230" width="36" height="52" rx="9" fill="#2b1c11" stroke="#d9a05b" stroke-width="3"/>
+      <ellipse class="candleFlame" cx="392" cy="258" rx="9" ry="16" fill="#ffcf6e"/>
+    </g>
+    <g id="lanternR">
+      <circle cx="1052" cy="210" r="76" fill="url(#lampGlow)"/>
+      <path d="M1052 104 v32" stroke="#1c1208" stroke-width="4"/>
+      <rect x="1036" y="136" width="32" height="48" rx="9" fill="#2b1c11" stroke="#d9a05b" stroke-width="3"/>
+      <ellipse class="candleFlame" cx="1052" cy="162" rx="8" ry="14" fill="#ffcf6e"/>
+    </g>
+
+    <!-- ============ DOOR (lock 3: brass key) ============ -->
+    <g id="doorArt">
+      <rect x="1072" y="114" width="174" height="500" rx="12" fill="#241608"/>
+      <g clip-path="url(#doorClip)">
+        <rect x="1086" y="128" width="146" height="482" fill="url(#dawnSky)"/>
+        <path d="M1086 430 L1140 300 L1180 372 L1210 316 L1232 360 L1232 610 L1086 610Z" fill="url(#snowMid)"/>
+        <path d="M1086 610 Q1160 548 1232 576 L1232 610Z" fill="#ffffff"/>
+        <circle cx="1196" cy="196" r="20" fill="#fff3d6"/>
+        <g fill="#12294d"><path d="M1096 520 l14-50 14 50zM1204 540 l13-46 13 46z"/></g>
+      </g>
+      <polygon id="doorLightSpill" points="1086,610 1232,610 1280,720 980,720" fill="#ffd9a0" opacity="0"/>
+      <g id="doorLeaf">
+        <rect x="1086" y="128" width="146" height="482" rx="8" fill="url(#doorWood)" stroke="#241608" stroke-width="5"/>
+        <g stroke="#3b281a" stroke-width="4" opacity=".8">
+          <path d="M1122 128V610M1159 128V610M1196 128V610"/>
+        </g>
+        <rect x="1112" y="156" width="94" height="120" rx="10" fill="#bfe0f5" opacity=".9"/>
+        <path d="M1112 262 q30-44 58-30 q28 12 36-18 l0 62z" fill="#eaf6ff"/>
+        <path d="M1159 156V276M1112 216H1206" stroke="#54371f" stroke-width="7"/>
+        <rect x="1112" y="156" width="94" height="120" rx="10" fill="none" stroke="#54371f" stroke-width="7"/>
+        <rect x="1104" y="330" width="110" height="104" rx="8" fill="none" stroke="#3b281a" stroke-width="5"/>
+        <rect x="1104" y="462" width="110" height="104" rx="8" fill="none" stroke="#3b281a" stroke-width="5"/>
+        <g id="doorLockPlate">
+          <rect x="1192" y="392" width="34" height="66" rx="9" fill="#8a6414" stroke="#54371f" stroke-width="3"/>
+          <circle cx="1209" cy="414" r="9" fill="#2b1c11"/>
+          <circle cx="1209" cy="414" r="4.5" fill="#0d0805"/>
+          <path d="M1209 418 l-4 14 h8z" fill="#0d0805"/>
+          <circle id="doorHandle" cx="1178" cy="425" r="13" fill="none" stroke="#d9a05b" stroke-width="7"/>
+        </g>
+        <rect x="1118" y="298" width="82" height="26" rx="7" fill="#2b1c11" stroke="#d9a05b" stroke-width="2"/>
+        <text x="1159" y="317" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" letter-spacing="2" fill="#f3e2b8">EXIT →</text>
+      </g>
+      <path d="M1072 614 q44-26 92-8 q50 18 82-2 l0 14 h-174z" fill="#eaf4ff"/>
+      <g id="leaningSkis">
+        <rect x="1046" y="430" width="13" height="184" rx="6" fill="#2471a3" transform="rotate(7 1052 522)"/>
+        <rect x="1062" y="430" width="13" height="184" rx="6" fill="#c0392b" transform="rotate(7 1068 522)"/>
+      </g>
+    </g>
+
+    <rect x="0" y="0" width="1280" height="720" fill="url(#vignette)" pointer-events="none"/>
+  </svg>
+
+  <!-- hotspots -->
+  <div id="hotspots">
+    <button class="hotspot" data-act="map"    style="left:4.6%;top:12.2%;width:22.6%;height:30.6%" aria-label="Examine the trail map"><span>Trail map</span></button>
+    <button class="hotspot" data-act="locker" style="left:4.6%;top:42.5%;width:22.6%;height:42.5%" aria-label="Ski locker with keypad"><span>Ski locker · keypad</span></button>
+    <button class="hotspot" data-act="window" style="left:34.2%;top:12.5%;width:25.6%;height:48%" aria-label="Look out of the window"><span>Blue-hour window</span></button>
+    <button class="hotspot" data-act="cocoa"  style="left:41.5%;top:66%;width:6.5%;height:9%" aria-label="Mug of cocoa"><span>Cocoa</span></button>
+    <button class="hotspot" data-act="cat"    style="left:33.5%;top:76%;width:9%;height:8%" aria-label="Sleeping cat"><span>Cabin cat</span></button>
+    <button class="hotspot" data-act="hearth" style="left:63.4%;top:29%;width:20.6%;height:56%" aria-label="Fireplace and brass dial"><span>Fireplace · brass dial</span></button>
+    <button class="hotspot" data-act="door"   style="left:83.8%;top:15.8%;width:13.6%;height:69.4%" aria-label="Locked wooden door"><span>Locked door</span></button>
+  </div>
+
+  <!-- HUD -->
+  <header id="hud">
+    <div id="titleBlock">
+      <h1>BLUE HOUR CABIN</h1>
+      <p>Escape from General's Ridge · 将军山蓝调小屋</p>
+    </div>
+    <div id="lockProgress" aria-label="Locks">
+      <span class="lockChip" id="chipLocker">🔒 Locker</span>
+      <span class="lockChip" id="chipHearth">🔒 Hearth</span>
+      <span class="lockChip" id="chipDoor">🔒 Door</span>
+    </div>
+    <div id="hudRight">
+      <span id="timer" title="Time">00:00</span>
+      <button id="hintBtn" class="hudBtn" title="Hint (H)">💡 Hint</button>
+      <button id="soundBtn" class="hudBtn" title="Sound (M)">🔊</button>
+      <button id="restartBtn" class="hudBtn" title="Restart">↺</button>
+    </div>
+  </header>
+
+  <div id="toast" role="status"></div>
+
+  <!-- inventory -->
+  <footer id="inventoryBar">
+    <span id="invLabel">🎒 INVENTORY</span>
+    <div id="inventory">
+      <div class="slot" id="slot-map"><span class="slotIcon">🗺️</span><span class="slotName">Trail map</span></div>
+      <div class="slot" id="slot-wood"><span class="slotIcon">🪵</span><span class="slotName">Firewood</span></div>
+      <div class="slot" id="slot-key"><span class="slotIcon">🗝️</span><span class="slotName">Brass key</span></div>
+      <div class="slot" id="slot-cocoa"><span class="slotIcon">☕</span><span class="slotName">Cocoa</span></div>
+    </div>
+    <span id="objective">Find a way out before the blue hour fades.</span>
+  </footer>
+
+  <!-- keypad panel -->
+  <section class="panel" id="keypadPanel" hidden aria-label="Ski locker keypad">
+    <button class="panelClose" data-close aria-label="Close">✕</button>
+    <h2>🔢 SKI LOCKER</h2>
+    <p class="panelSub">Four digits. The mountain remembers its own height.</p>
+    <div id="keypadDisplay"><span>·</span><span>·</span><span>·</span><span>·</span></div>
+    <div id="keypadGrid">
+      <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+      <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+      <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+      <button data-digit="C" class="wide">⌫</button><button data-digit="0">0</button>
+      <button data-digit="E" class="enter">⏎</button>
+    </div>
+    <p class="panelFoot">Type on your keyboard, too.</p>
+  </section>
+
+  <!-- dial panel -->
+  <section class="panel" id="dialPanel" hidden aria-label="Fireplace brass dial">
+    <button class="panelClose" data-close aria-label="Close">✕</button>
+    <h2>🌡️ HEARTH DIAL</h2>
+    <p class="panelSub">The old keeper's note says the hearth likes one temperature.</p>
+    <div id="bigDial">
+      <svg viewBox="0 0 200 200" width="190" height="190">
+        <circle cx="100" cy="100" r="92" fill="#8a6414"/>
+        <circle cx="100" cy="100" r="84" fill="#d9a05b"/>
+        <circle cx="100" cy="100" r="70" fill="#f3e2b8"/>
+        <g id="bigDialTicks"></g>
+        <g id="bigDialNeedle"><path d="M100 100 L100 44" stroke="#b3372f" stroke-width="7" stroke-linecap="round"/></g>
+        <circle cx="100" cy="100" r="11" fill="#54371f"/>
+      </svg>
+      <div id="dialValue">6°</div>
+    </div>
+    <div id="dialControls">
+      <button id="dialDown" aria-label="Turn dial down">−</button>
+      <button id="dialSet">Set the hearth</button>
+      <button id="dialUp" aria-label="Turn dial up">+</button>
+    </div>
+    <p class="panelFoot">← → arrow keys turn the dial.</p>
+  </section>
+
+  <!-- map panel -->
+  <section class="panel wide" id="mapPanel" hidden aria-label="Trail map close-up">
+    <button class="panelClose" data-close aria-label="Close">✕</button>
+    <h2>🗺️ GENERAL'S RIDGE — TRAIL MAP</h2>
+    <div id="mapZoom">
+      <svg viewBox="0 0 520 300">
+        <rect width="520" height="300" rx="10" fill="#f3e2b8"/>
+        <g fill="none" stroke="#b08d57" stroke-width="2.5" opacity=".8">
+          <path d="M30 250 Q140 150 230 190 T490 110"/>
+          <path d="M30 272 Q160 190 250 218 T490 150"/>
+          <path d="M30 226 Q120 120 210 160 T490 70"/>
+        </g>
+        <path d="M56 246 Q160 196 226 204 T404 116" fill="none" stroke="#b3372f" stroke-width="5" stroke-dasharray="11 8" stroke-linecap="round"/>
+        <circle cx="56" cy="246" r="9" fill="#2e6db4" stroke="#fff7e0" stroke-width="4"/>
+        <text x="42" y="282" font-family="Georgia,serif" font-size="17" fill="#4a2f18">cabin</text>
+        <path d="M372 150 L404 66 L436 150 Z" fill="#8fb6dd" stroke="#4a6b94" stroke-width="3"/>
+        <path d="M390 104 L404 66 L418 104 L409 94 L404 106 L398 94Z" fill="#fff"/>
+        <text x="356" y="178" font-family="Georgia,serif" font-size="18" fill="#4a2f18">summit</text>
+        <rect x="36" y="30" width="236" height="76" rx="10" fill="#fff7e0" stroke="#b3372f" stroke-width="4"/>
+        <text x="54" y="58" font-family="Georgia,serif" font-size="18" fill="#7a5a34">SUMMIT ELEVATION</text>
+        <text x="54" y="96" font-family="Georgia,serif" font-size="42" font-weight="700" fill="#b3372f">2480 m</text>
+        <text x="330" y="262" font-family="Georgia,serif" font-size="17" font-style="italic" fill="#7a5a34">“the locker trusts the mountain”</text>
+      </svg>
+    </div>
+    <p class="panelFoot">A clue, hidden in plain sight.</p>
+  </section>
+
+  <!-- win panel -->
+  <section class="panel wide" id="winPanel" hidden aria-label="You escaped">
+    <h2>🌅 YOU ESCAPED!</h2>
+    <p class="panelSub">The door swings open onto dawn over General's Ridge.
+      Blue hour is over — and you are out, cocoa and all.</p>
+    <div id="winStats">
+      <div><strong id="statTime">00:00</strong><span>time</span></div>
+      <div><strong id="statMoves">0</strong><span>moves</span></div>
+      <div><strong id="statHints">0</strong><span>hints</span></div>
+      <div><strong id="statItems">0/4</strong><span>items</span></div>
+    </div>
+    <button id="againBtn">↺ Play again</button>
+  </section>
+</main>
+<script src="src/main.js"></script>
+</body>
+</html>
